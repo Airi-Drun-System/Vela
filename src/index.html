@@ -10,6 +10,12 @@
 </head>
 <body class="glass">
 <div id="drag"></div>
+<section id="liveConsent" class="auth" hidden>
+  <div class="authCard"><h1 class="word sm">Vela</h1><h2>Тест на рабочем сервере</h2>
+    <p class="note">Эта отдельная сборка подключается к настоящему Vela. Вход, сообщения, звонки и изменения профиля будут реальными. Установленная версия и её локальный профиль не затрагиваются. Автообновления теста выключены.</p>
+    <button class="main" id="liveContinue" type="button">Продолжить и подключиться</button><button class="link" id="liveCancel" type="button">Закрыть без подключения</button>
+  </div>
+</section>
 <section id="auth" class="auth" hidden>
   <div class="authCard">
     <svg class="authSky" id="authSky" viewBox="0 0 320 140" aria-hidden="true"></svg>
@@ -27,6 +33,7 @@
 </section>
 <main id="app" class="app" hidden>
   <aside class="side" id="side">
+    <nav class="workspaceNav" id="workspaceNav" aria-label="Рабочая область Vela"><button type="button" data-view="chats" class="workspaceBtn on" aria-pressed="true" title="Чаты"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4V4zm2 2v11l2.3-2H18V6H6z"/></svg><span>Чаты</span></button><button type="button" data-view="people" class="workspaceBtn" aria-pressed="false" title="Люди"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 10c4 0 7 2 7 5v3H2v-3c0-3 3-5 7-5zm7.5-9a3.5 3.5 0 0 1 0 7c-1.1 0-2-.4-2.6-1.1A6 6 0 0 0 15 5.1c.4-.5.9-.8 1.5-1.1zM18 13c2.6 0 4 1.8 4 4v4h-4z"/></svg><span>Люди</span></button><button type="button" data-view="voice" class="workspaceBtn" aria-pressed="false" title="Войс"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg><span>Войс</span></button><button type="button" data-view="settings" class="workspaceBtn" aria-pressed="false" title="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.6 2.3c.5.2 1 .5 1.5.8l2.3-.7 2 3.5-1.7 1.7a7 7 0 0 1 0 1.6l1.7 1.7-2 3.5-2.3-.7c-.5.3-1 .6-1.5.8L14 20h-4l-.6-2.3a6 6 0 0 1-1.5-.8l-2.3.7-2-3.5 1.7-1.7a7 7 0 0 1 0-1.6L3.6 9.1l2-3.5 2.3.7c.5-.4 1-.6 1.5-.8L10 2zm2 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><span>Настройки</span></button></nav>
     <header class="sideTop">
       <button class="icon" id="setBtn" title="Настройки" aria-label="Меню и настройки"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg></button>
       <label class="search"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg><input id="q" placeholder="Поиск" autocomplete="off" spellcheck="false"></label>
@@ -34,7 +41,9 @@
     <div class="me" id="me" hidden></div>
     <div class="sky"><svg id="sky" viewBox="0 0 320 140" role="group" aria-label="Кто в сети"></svg><p id="skyNote"></p></div>
     <button class="upd" id="upd" hidden><span class="updRing"><i id="updBar"></i></span><span><b id="updT"></b><small id="updS"></small></span></button>
+    <nav class="chatFilters" id="chatFilters" aria-label="Фильтры чатов"><button type="button" class="on" data-filter="all" aria-pressed="true">Все</button><button type="button" data-filter="unread" aria-pressed="false">Новые</button><button type="button" data-filter="direct" aria-pressed="false">Личные</button><button type="button" data-filter="groups" aria-pressed="false">Группы</button></nav>
     <div class="chats" id="chats"></div>
+    <section class="workspacePanel" id="workspacePanel" hidden><header class="workspaceHead"><h2 id="workspaceTitle"></h2><p id="workspaceHint"></p></header><div class="workspaceList" id="workspaceList"></div></section>
     <div class="vbar" id="vbar" hidden>
       <button class="vbInfo" id="vbOpen"><b>Голосовой: <span id="vbName"></span></b><small id="vbCount"></small></button>
       <button class="icon" id="vbMic" aria-label="Микрофон"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-2.1A7 7 0 0 1 5 12z"/></svg></button>
@@ -48,10 +57,13 @@
       <button class="icon back" id="back" aria-label="Назад к чатам"><svg viewBox="0 0 24 24"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
       <div class="ava" id="cAva"></div>
       <div class="cInfo"><b id="cName"></b><small id="cSub"></small></div>
+      <button class="icon" id="chatTools" title="О чате, медиа и закладки" aria-label="Открыть сведения о чате"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h14V5H5zm3 3h8v2H8zm0 4h8v2H8zm0 4h5v1H8z"/></svg></button>
+      <button class="icon" id="chatFind" title="Найти в чате (Ctrl+F)" aria-label="Найти в чате"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 4.4 12.4l5.2 5.2 1.4-1.4-5.2-5.2A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg></button>
       <button class="icon" id="roomBtn" title="Голосовая комната" aria-label="Голосовая комната"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg></button>
       <button class="icon" id="callBtn" title="Звонок" aria-label="Звонок"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button>
       <button class="icon" id="vidBtn" title="Видеозвонок" aria-label="Видеозвонок"><svg viewBox="0 0 24 24"><path d="M3 6h12a1 1 0 0 1 1 1v3.5l5-3.5v10l-5-3.5V17a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/></svg></button>
     </header>
+    <div class="chatFindBar" id="chatFindBar" hidden><input type="search" id="chatFindInput" placeholder="Поиск в загруженных сообщениях" autocomplete="off" aria-label="Текст сообщения"><span id="chatFindCount" aria-live="polite"></span><button class="icon" id="chatFindPrev" title="Предыдущее" aria-label="Предыдущее совпадение">↑</button><button class="icon" id="chatFindNext" title="Следующее" aria-label="Следующее совпадение">↓</button><button class="icon" id="chatFindClose" aria-label="Закрыть поиск">×</button></div>
     <div class="upBar" id="upBar" hidden><span id="upName"></span><i><b id="upFill"></b></i></div>
     <div class="msgs" id="msgs"></div>
     <div class="tyB" id="tyB" hidden><span class="dots"><i></i><i></i><i></i></span><em id="tyWho"></em></div>
@@ -66,8 +78,14 @@
     </form>
     <div class="rec" id="rec" hidden><i></i><span id="recT">0:00</span> Запись… отпусти, чтобы отправить, или уведи палец, чтобы отменить</div>
   </section>
-  <div class="empty" id="emptyChat"><b>Vela</b><p>Выбери чат или звезду слева</p></div>
+  <div class="empty" id="emptyChat"><b>Vela</b><p>Выбери чат или начни разговор</p></div>
 </main>
+<div class="sheet" id="chatToolsSheet" hidden><div class="sheetCard chatToolsCard" role="dialog" aria-modal="true" aria-labelledby="chatToolsTitle">
+  <div class="setHead"><div><b id="chatToolsTitle">О чате</b><small id="chatToolsHint"></small></div><button class="icon" id="chatToolsX" aria-label="Закрыть">×</button></div>
+  <nav class="chatToolsNav" id="chatToolsNav" aria-label="Разделы чата">
+    <button type="button" data-tool="info" class="on" aria-pressed="true">О чате</button><button type="button" data-tool="media" aria-pressed="false">Медиа</button><button type="button" data-tool="files" aria-pressed="false">Файлы</button><button type="button" data-tool="links" aria-pressed="false">Ссылки</button><button type="button" data-tool="bookmarks" aria-pressed="false">Закладки</button>
+  </nav><div class="chatToolsContent" id="chatToolsContent"></div>
+</div></div>
 <div class="sheet" id="adm" hidden><div class="sheetCard setCard"><div class="setHead"><b id="admTitle">Админка</b><button class="icon" id="admX" aria-label="Закрыть">×</button></div><div id="admBody"></div></div></div>
 <div class="sheet" id="prof" hidden><div class="sheetCard profCard"><button class="icon pX" id="prX" aria-label="Закрыть">×</button><div id="prBody"></div><input type="file" id="grpPic" accept="image/*" hidden></div></div>
 <div class="room" id="room" hidden>
@@ -99,6 +117,8 @@
   <div class="sheetCard setCard">
     <div class="setHead"><b>Настройки</b><button class="icon" id="setX" aria-label="Закрыть">×</button></div>
 
+    <nav class="settingsNav" id="settingsNav" aria-label="Разделы настроек"><button type="button" class="on" data-panel="profile" aria-pressed="true">Профиль</button><button type="button" data-panel="appearance" aria-pressed="false">Внешний вид</button><button type="button" data-panel="sound" aria-pressed="false">Звук и уведомления</button><button type="button" data-panel="privacy" aria-pressed="false">Приватность</button><button type="button" data-panel="app" aria-pressed="false">Приложение</button></nav>
+    <section class="settingsPanel" data-panel="profile">
     <h3>Профиль</h3>
     <div class="pc" id="pPrev"></div>
     <div class="pBtns">
@@ -123,6 +143,8 @@
     </div>
     <button class="main" id="pSave">Сохранить профиль</button>
 
+    </section>
+    <section class="settingsPanel" data-panel="appearance" hidden>
     <h3>Оформление</h3>
     <p class="lbl">Акцент</p>
     <div class="sw" id="oAcc"></div>
@@ -141,8 +163,17 @@
     <p class="lbl">Частицы на фоне</p>
     <div class="fxs" id="oFx"></div>
     <label class="tog"><input type="checkbox" id="oStars"> Звёздная пыль и анимации</label>
-    <div id="liveRow"><label class="tog"><input type="checkbox" id="oLive"> Живой интерфейс (волны, блики, магнит)</label><label class="tog"><input type="checkbox" id="oSfx"> Звуки интерфейса</label></div>
+    <div id="liveRow"><label class="tog"><input type="checkbox" id="oLive"> Живой интерфейс (волны, блики, магнит)</label></div>
+    </section>
+    <section class="settingsPanel" data-panel="sound" hidden>
+    <div id="soundAnchor"><label class="tog"><input type="checkbox" id="oSfx"> Звуки интерфейса</label></div>
+    <h3>Уведомления</h3>
+    <label class="tog"><input type="checkbox" id="nEnable"> Системные уведомления</label>
+    <label class="tog"><input type="checkbox" id="nPreview"> Показывать текст сообщений в уведомлениях</label>
+    <p class="note">Заглушённые чаты и статус «Не беспокоить» не присылают уведомления.</p>
+    </section>
 
+    <section class="settingsPanel" data-panel="privacy" hidden>
     <h3>Защита</h3>
     <label class="tog"><input type="checkbox" id="sPin"> Код при входе в Vela</label>
     <label class="tog"><input type="checkbox" id="sLockHide"> Спрашивать код после сворачивания</label>
@@ -152,13 +183,18 @@
     <h3>Где я</h3>
     <p class="where" id="whereTxt">Определяю…</p>
     <label class="tog"><input type="checkbox" id="sWhere"> Определять страну и VPN</label>
-    <p class="note">Видно только тебе, на этом устройстве. Никуда не сохраняется и другим не показывается. Страну подсказывает сервис ipapi.is по адресу подключения.</p>
+    <p class="note">По умолчанию выключено. При включении api.ipapi.is получает IP-адрес подключения для примерного определения страны и VPN. Результат не сохраняется и не публикуется в профиле.</p>
+    </section>
+    <section class="settingsPanel" data-panel="app" hidden>
+    <h3>Приложение</h3>
+    <p class="note">Ctrl+K — найти чат или человека · Ctrl+F — поиск в чате · Ctrl+I — о чате · Ctrl+Shift+B — закладки · Esc — закрыть панель · Shift+Enter — новая строка.</p>
 
-    <p class="secT">Приложение</p>
+
     <button class="verRow" id="sAdm" hidden><span>Админка</span><small>галочки, титулы, админы</small></button>
     <button class="verRow" id="sId"><span>Мой ID</span><small>нажми, чтобы скопировать</small></button>
     <button class="verRow" id="sVer"><span>Vela <b id="verN"></b></span><small id="verS">Проверить обновления</small></button>
     <button class="danger" id="sOut">Выйти из аккаунта</button>
+    </section>
   </div>
 </div>
 <div class="lock" id="lock" hidden>

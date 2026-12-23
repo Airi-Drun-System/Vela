@@ -7,8 +7,15 @@
   "main": "main.js",
   "scripts": {
     "build": "esbuild src/app.js --bundle --minify --format=iife --target=chrome110 --outfile=src/bundle.js",
-    "test": "node test/lib.test.mjs && esbuild test/shape.test.mjs --bundle --platform=node --format=esm --outfile=dist/shape.test.mjs --log-level=warning && node dist/shape.test.mjs",
-    "start": "npm run build && electron ."
+    "test": "node test/lib.test.mjs && esbuild test/shape.test.mjs --bundle --platform=node --format=esm --outfile=dist/shape.test.mjs --log-level=warning && node dist/shape.test.mjs && node test/upgrade.test.mjs && node test/sound.test.mjs && node test/chat-tools.test.mjs",
+    "start": "npm run build && electron .",
+    "test:preview": "npm run build && electron . --vela-preview --vela-smoke",
+    "test:production-fixture": "electron test/production-fake-electron.cjs",
+    "test:audio": "electron test/sound-electron.cjs",
+    "build:preview": "npm run build:preview03",
+    "build:preview03": "npm run build && electron-builder --dir --config preview-03-build.json --config.electronDist=node_modules/electron/dist --publish never",
+    "build:live-test03": "npm run build && electron-builder --dir --config live-test-03-build.json --config.electronDist=node_modules/electron/dist --publish never",
+    "test:live-gate": "npm run build && electron . --vela-live-test --vela-gate-smoke"
   },
   "dependencies": {
     "electron-updater": "^6.3.9"

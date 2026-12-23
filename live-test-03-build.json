@@ -1,0 +1,26 @@
+{
+  "appId": "com.vegasdev.vela.livetest03",
+  "productName": "Vela 03 Live Test",
+  "icon": "build/icon.png",
+  "copyright": "\u00a9 2026 VegasDev",
+  "files": [
+    "main.js",
+    "preload.js",
+    "src/**",
+    "!src/app.js",
+    "!src/lib.js",
+    "package.json"
+  ],
+  "win": {
+    "target": "dir",
+    "signAndEditExecutable": false
+  },
+  "extraMetadata": {
+    "velaLiveTest": true,
+    "version": "0.3.0"
+  },
+  "directories": {
+    "output": "dist/live-test-03",
+    "buildResources": "build"
+  }
+}
